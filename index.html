@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Pergigian Mawar | Financial & Operational Review</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-2: #153158;
+      --teal: #0D9488;
+      --teal-glow: rgba(13, 148, 136, 0.25);
+      --teal-soft: #CCFBF1;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--bg); }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(14px);
+      color: #fff; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+    .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #2DD4BF;
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.86rem; }
+    .nav-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #0F766E);
+      color: #fff; border: none; border-radius: 9px;
+      padding: 9px 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      box-shadow: 0 6px 18px var(--teal-glow); transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    /* Deck Mode */
+    body.deck-mode .nav-links { display: none; }
+    body.deck-mode section.deck-slide { display: none; min-height: calc(100vh - 64px); padding-bottom: 90px; }
+    body.deck-mode section.deck-slide.active { display: block; animation: slideIn 0.35s ease; }
+    .deck-bar {
+      display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 999px;
+      gap: 14px; align-items: center; box-shadow: 0 12px 28px rgba(0,0,0,0.28); z-index: 120;
+    }
+    body.deck-mode .deck-bar { display: flex; }
+    .deck-bar button {
+      background: rgba(255,255,255,0.12); color: #fff; border: none;
+      padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer;
+    }
+    .deck-bar button:hover { background: var(--teal); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections & Layout */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    section.deck-slide { padding: 64px 0; border-bottom: 1px solid var(--border); }
+
+    .hero {
+      background: radial-gradient(circle at 85% 15%, #1E3A5F 0%, var(--navy) 60%);
+      color: #fff; padding: 72px 0 80px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      background: rgba(45, 212, 191, 0.14); color: #5EEAD4; border: 1px solid rgba(45, 212, 191, 0.3);
+      margin-bottom: 16px;
+    }
+    .eyebrow.danger { background: var(--red-soft); color: #B91C1C; border-color: rgba(220, 38, 38, 0.25); }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { color: #CBD5E1; font-size: 1.05rem; max-width: 720px; line-height: 1.65; margin-bottom: 34px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .kpi {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 22px; transition: transform 0.25s, border-color 0.25s;
+    }
+    .kpi:hover { transform: translateY(-4px); border-color: #2DD4BF; }
+    .kpi .label { font-size: 0.76rem; color: #94A3B8; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+    .kpi .num { font-size: 1.9rem; font-weight: 800; color: #fff; margin: 8px 0 4px; }
+    .kpi .note { font-size: 0.84rem; color: #5EEAD4; }
+
+    .sec-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 1rem; max-width: 760px; margin-bottom: 28px; line-height: 1.6; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-head h3 { font-size: 1.08rem; font-weight: 700; }
+
+    .badge { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .b-good { background: var(--teal-soft); color: #0F766E; }
+    .b-warn { background: var(--amber-soft); color: #B45309; }
+    .b-bad { background: var(--red-soft); color: #B91C1C; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: #F1F5F9; color: var(--muted); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .risk { border-left: 5px solid var(--red); }
+    .risk.warn { border-left-color: var(--amber); }
+    .risk-stat { font-size: 1.45rem; font-weight: 800; color: var(--red); margin: 4px 0 8px; }
+    .risk.warn .risk-stat { color: var(--amber); }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .card li { margin-bottom: 6px; }
+
+    /* Simulator */
+    .sim {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff; border-radius: 20px; padding: 30px;
+    }
+    .sim-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13);
+      padding: 15px; border-radius: 12px; margin-bottom: 12px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sim-row:hover { background: rgba(255,255,255,0.12); }
+    .sim-row input { width: 19px; height: 19px; margin-top: 2px; accent-color: #2DD4BF; cursor: pointer; }
+    .sim-panel {
+      background: rgba(13, 148, 136, 0.18); border: 1px solid rgba(94, 234, 212, 0.45);
+      border-radius: 16px; padding: 26px; text-align: center;
+    }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="brand"><span class="pulse-dot"></span> Klinik Pergigian Mawar</div>
+    <div class="nav-links">
+      <a href="#s1">Overview</a>
+      <a href="#s2">What's Important</a>
+      <a href="#s3">2026 Cash Flow</a>
+      <a href="#s4">What's Not Good</a>
+      <a href="#s5">Opportunities & Simulator</a>
+    </div>
+    <button class="btn-primary" id="modeBtn" onclick="toggleDeckMode()">Slide Mode</button>
+  </nav>
+
+  <div class="deck-bar">
+    <button onclick="moveSlide(-1)">← Prev</button>
+    <span id="slideCounter" style="font-weight:700; font-size:0.88rem;">Slide 1 / 5</span>
+    <button onclick="moveSlide(1)">Next →</button>
+  </div>
+
+  <!-- SLIDE 1: OVERVIEW -->
+  <section id="s1" class="deck-slide hero active">
+    <div class="container">
+      <span class="eyebrow">Owner Briefing • 2025 – Aug 2026</span>
+      <h1>Financial Health, Operational Leaks & Growth Roadmap</h1>
+      <p>
+        Klinik Pergigian Mawar maintains strong profitability (<strong>95% gross margin</strong>) and healthy 2026 cash reserves (<strong>RM 104,286</strong>), but growth is held back by delayed panel collections, Q3 expense spikes, and a <strong>31.85%</strong> repeat patient rate.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">2025 Total Revenue</div>
+          <div class="num" data-target="381172.50" data-dec="2">RM 0.00</div>
+          <div class="note">95% Gross Margin • RM 214.5K–233K Net Profit</div>
+        </div>
+        <div class="kpi">
+          <div class="label">2026 YTD Cash Receipts</div>
+          <div class="num" data-target="246676" data-dec="0">RM 0</div>
+          <div class="note">Jan–Aug 2026 • Avg RM 30,834.50 / mo</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Aug 2026 Closing Cash</div>
+          <div class="num" data-target="104286" data-dec="0">RM 0</div>
+          <div class="note">+RM 84,286 Net Cash Built from Jan (RM 20K)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">2026 Avg Fee / Visit</div>
+          <div class="num" data-target="148.98" data-dec="2">RM 0.00</div>
+          <div class="note">1,735 Visits • Up from RM 107.24 in 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: WHAT'S IMPORTANT -->
+  <section id="s2" class="deck-slide">
+    <div class="container reveal">
+      <div class="eyebrow">01 • What's Important</div>
+      <h2 class="sec-title">Core Revenue Drivers & 2026 Payment Mix</h2>
+      <p class="sec-sub">
+        Four core services generate <strong>77.7%</strong> of sampled service revenue, while 2026 visit billing (<strong>RM 258,477.10</strong> across 1,735 visits) relies heavily on immediate cash and bank transfers.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>2025 CRM Service Mix</h3>
+            <span class="badge b-good">Top 4 = 77.7%</span>
+          </div>
+          <div class="tabs">
+            <button class="tab active" onclick="switchService('rev', this)">Revenue (RM)</button>
+            <button class="tab" onclick="switchService('fee', this)">Avg Fee (RM)</button>
+            <button class="tab" onclick="switchService('cnt', this)">Volume</button>
+          </div>
+          <canvas id="serviceChart" height="220"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>2026 Billed Revenue Mix</h3>
+            <span class="badge b-good">RM 258,477.10</span>
+          </div>
+          <canvas id="channelChart" height="220"></canvas>
+          <ul style="margin-top:14px;">
+            <li><strong>Cash (59.47% — RM 153,717.00) & Transfer (21.69% — RM 56,067.40):</strong> Fast cash conversion.</li>
+            <li><strong>Corporate Panel (18.01% — RM 46,542.70):</strong> Significant share with collection lag risk.</li>
+            <li><strong>Braces (0.83% — RM 2,150.00 across 3 visits):</strong> High-ticket category under-indexed in 2026 logs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 2026 CASH FLOW -->
+  <section id="s3" class="deck-slide">
+    <div class="container reveal">
+      <div class="eyebrow">02 • 2026 Cash Flow</div>
+      <h2 class="sec-title">7 Cash-Positive Months, Followed by an August Dip</h2>
+      <p class="sec-sub">
+        Jan–Aug 2026 cash receipts totaled <strong>RM 246,676</strong> against <strong>RM 162,390</strong> in cash payments. August swung to <strong>-RM 4,796</strong> due to peak utilities/maintenance (RM 11,734) and a RM 10,000 one-off payment.
+      </p>
+      <div class="card">
+        <div class="card-head">
+          <div class="tabs" style="margin-bottom:0;">
+            <button class="tab active" onclick="switchCash('inout', this)">Monthly Receipts vs. Payments</button>
+            <button class="tab" onclick="switchCash('bal', this)">Closing Cash Balance</button>
+          </div>
+          <span class="badge b-warn">Aug Net Flow: -RM 4,796</span>
+        </div>
+        <canvas id="cashChart" height="120"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WHAT'S NOT GOOD -->
+  <section id="s4" class="deck-slide">
+    <div class="container reveal">
+      <div class="eyebrow danger">03 • What's Not Good</div>
+      <h2 class="sec-title">Risks, Cost Pressures & Bottlenecks</h2>
+      <p class="sec-sub">
+        Key areas dragging on cash liquidity, chair yield, and repeatable patient growth.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card risk">
+          <div class="card-head">
+            <h3>1. Stalled Panel Collections</h3>
+            <span class="badge b-bad">Jul & Aug = RM 0 Cash</span>
+          </div>
+          <div class="risk-stat">RM 11,800.70 Uncollected Gap</div>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
+            RM 46,542.70 panel billed vs. RM 34,742.00 collected in Jan–Aug 2026; RM 0 panel cash came in during July and August despite RM 11,081.70 billed.
+          </p>
+          <canvas id="panelChart" height="165"></canvas>
+        </div>
+
+        <div class="card risk">
+          <div class="card-head">
+            <h3>2. Utilities, Maintenance & Payroll Rise</h3>
+            <span class="badge b-bad">Cost Creep</span>
+          </div>
+          <div class="risk-stat">RM 61,602 Utilities & Maint.</div>
+          <ul>
+            <li><strong>Utilities & Maintenance (37.93% of 2026 payments):</strong> Spiked to RM 10,289 in July and RM 11,734 in August.</li>
+            <li><strong>Payroll Step-Up:</strong> Monthly salaries rose from RM 3,270 (Jan) to RM 5,058–RM 5,409 (May–Aug); Salaries + KWSP + Perkeso totaled RM 52,844.</li>
+            <li><strong>August One-Off:</strong> RM 10,000 Other One-Off outflow pushed August cash flow negative.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card risk warn">
+          <div class="card-head"><h3>3. Low Repeat & Multi-Service</h3><span class="badge b-warn">31.85% Repeat</span></div>
+          <div class="risk-stat">11.58% Multi-Service</div>
+          <p style="color:var(--muted); font-size:0.88rem;">
+            Heavy chair time on low-fee Dental Abscess (RM 46.43), Scaling (RM 76.73), and Extraction (RM 81.54); ages 40+ dominate with recurring Apr–Jun dips.
+          </p>
+        </div>
+        <div class="card risk warn">
+          <div class="card-head"><h3>4. Discount Leakage</h3><span class="badge b-warn">4.08% on Scaling</span></div>
+          <div class="risk-stat">RM 235 Lost</div>
+          <p style="color:var(--muted); font-size:0.88rem;">
+            Inconsistent discounts on Scaling & Polishing—already the #2 most popular service—erode net revenue without driving extra volume.
+          </p>
+        </div>
+        <div class="card risk warn">
+          <div class="card-head"><h3>5. Data & Formula Gaps</h3><span class="badge b-warn">Bookkeeping</span></div>
+          <div class="risk-stat">1,694 Blank Names</div>
+          <p style="color:var(--muted); font-size:0.88rem;">
+            2026 visit sheet contains dummy rows (<code>test 1–14</code>) and missing names; 2025 SOPL (RM 214.5K) vs. dashboard (RM 233K) net profit and cash-flow summary averages need reconciliation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: OPPORTUNITIES & INTERACTIVE SIMULATOR -->
+  <section id="s5" class="deck-slide">
+    <div class="container reveal">
+      <div class="eyebrow">04 • Opportunities & 90-Day Action Plan</div>
+      <h2 class="sec-title">Interactive Owner Decision & Impact Simulator</h2>
+      <p class="sec-sub">
+        Toggle initiatives below to estimate immediate cash recovery and annualized margin upside for the clinic.
+      </p>
+
+      <div class="sim">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <label class="sim-row">
+              <input type="checkbox" checked data-cash="11800" data-yr="11800" onchange="updateSim()">
+              <div>
+                <strong>Collect Jul–Aug Corporate Panel Backlog</strong>
+                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Weekly claim follow-up to recover RM 11,800.70 stalled panel receivables.</div>
+              </div>
+            </label>
+            <label class="sim-row">
+              <input type="checkbox" checked data-cash="0" data-yr="18000" onchange="updateSim()">
+              <div>
+                <strong>Audit & Normalize Q3 Utilities / Maintenance</strong>
+                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Review Jul–Aug RM 22K bills and curb spikes (~RM 18,000/yr savings).</div>
+              </div>
+            </label>
+            <label class="sim-row">
+              <input type="checkbox" checked data-cash="0" data-yr="24000" onchange="updateSim()">
+              <div>
+                <strong>Checkup + Scaling Bundles, 6-Mo Recalls & Discount Cap</strong>
+                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Lift repeat rate above 31.85% and end ad-hoc Scaling discounts (~RM 24,000/yr upside).</div>
+              </div>
+            </label>
+            <label class="sim-row">
+              <input type="checkbox" data-cash="0" data-yr="20000" onchange="updateSim()">
+              <div>
+                <strong>Braces/Dentures/Whitening Upsells + Pre-Q2 Digital Push</strong>
+                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Target ages 20–39 and smooth Apr–Jun dips (~RM 20,000/yr revenue upside).</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="sim-panel">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#5EEAD4; font-weight:700;">Projected Owner Impact</div>
+            <div style="margin:18px 0;">
+              <div style="font-size:0.88rem; color:#CBD5E1;">Immediate Cash Unlock</div>
+              <div id="simCash" style="font-size:2.4rem; font-weight:800;">RM 11,800</div>
+            </div>
+            <div style="margin:18px 0; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
+              <div style="font-size:0.88rem; color:#CBD5E1;">Annualized Upside</div>
+              <div id="simYr" style="font-size:2.6rem; font-weight:800; color:#5EEAD4;">RM 53,800</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Animated KPI counters
+    document.querySelectorAll('.num[data-target]').forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const dec = parseInt(el.dataset.dec || '0', 10);
+      const t0 = performance.now();
+      const dur = 1100;
+      function frame(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * eased;
+        el.textContent = 'RM ' + val.toLocaleString('en-MY', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Slide deck mode
+    const slides = Array.from(document.querySelectorAll('section.deck-slide'));
+    let slideIdx = 0;
+    function toggleDeckMode() {
+      document.body.classList.toggle('deck-mode');
+      const on = document.body.classList.contains('deck-mode');
+      document.getElementById('modeBtn').textContent = on ? 'Scroll Mode' : 'Slide Mode';
+      if (on) { slideIdx = 0; renderSlide(); }
+    }
+    function renderSlide() {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === slideIdx);
+        const rev = s.querySelector('.reveal');
+        if (rev) rev.classList.add('in-view');
+      });
+      document.getElementById('slideCounter').textContent = `Slide ${slideIdx + 1} / ${slides.length}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function moveSlide(d) {
+      slideIdx = (slideIdx + d + slides.length) % slides.length;
+      renderSlide();
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('deck-mode')) return;
+      if (e.key === 'ArrowRight') moveSlide(1);
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+    });
+
+    // Charts
+    const svcSets = {
+      rev: { label: 'Total Revenue (RM)', data: [12557, 7538, 5810, 5755, 4000, 2925, 798, 500], color: '#0B1F3A' },
+      fee: { label: 'Average Fee (RM)', data: [81.54, 314.08, 103.75, 76.73, 2000, 46.43, 44.33, 500], color: '#0D9488' },
+      cnt: { label: 'Service Count', data: [154, 24, 56, 75, 2, 63, 18, 1], color: '#2563EB' }
+    };
+    const serviceChart = new Chart(document.getElementById('serviceChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Extraction', 'Dentures', 'Filling', 'Scaling', 'Braces', 'Abscess', 'Pericoronitis', 'Surgery'],
+        datasets: [{ label: svcSets.rev.label, data: svcSets.rev.data, backgroundColor: svcSets.rev.color, borderRadius: 6 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+    function switchService(key, btn) {
+      btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      serviceChart.data.datasets[0].label = svcSets[key].label;
+      serviceChart.data.datasets[0].data = svcSets[key].data;
+      serviceChart.data.datasets[0].backgroundColor = svcSets[key].color;
+      serviceChart.update();
+    }
+
+    new Chart(document.getElementById('channelChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Cash (RM 153,717)', 'Transfer (RM 56,067)', 'Panel (RM 46,543)', 'Braces (RM 2,150)'],
+        datasets: [{ data: [153717, 56067.4, 46542.7, 2150], backgroundColor: ['#0B1F3A', '#0D9488', '#D97706', '#6366F1'] }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+    const cashChart = new Chart(document.getElementById('cashChart'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          { label: 'Cash Receipts (RM)', data: [29139, 28550, 29835, 29095, 34177, 28602, 38038, 29240], backgroundColor: '#0D9488', borderRadius: 6 },
+          { label: 'Cash Payments (RM)', data: [15765, 18769, 17427, 14481, 18293, 18664, 24955, 34036], backgroundColor: '#DC2626', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true }
+    });
+    function switchCash(mode, btn) {
+      btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode === 'inout') {
+        cashChart.config.type = 'bar';
+        cashChart.data.datasets = [
+          { label: 'Cash Receipts (RM)', data: [29139, 28550, 29835, 29095, 34177, 28602, 38038, 29240], backgroundColor: '#0D9488', borderRadius: 6 },
+          { label: 'Cash Payments (RM)', data: [15765, 18769, 17427, 14481, 18293, 18664, 24955, 34036], backgroundColor: '#DC2626', borderRadius: 6 }
+        ];
+      } else {
+        cashChart.config.type = 'line';
+        cashChart.data.datasets = [{
+          label: 'Closing Cash Balance (RM)',
+          data: [33374, 43155, 55562, 70177, 86061, 95998, 109082, 104286],
+          borderColor: '#0B1F3A', backgroundColor: 'rgba(13, 148, 136, 0.15)', fill: true, tension: 0.35, pointRadius: 5
+        }];
+      }
+      cashChart.update();
+    }
+
+    new Chart(document.getElementById('panelChart'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          { label: 'Panel Billed (RM)', data: [5195, 5921, 4835, 6770, 5960, 6780, 6066.7, 5015], backgroundColor: '#D97706', borderRadius: 4 },
+          { label: 'Panel Cash In (RM)', data: [4878, 4018, 6939, 6198, 7759, 4950, 0, 0], backgroundColor: '#0D9488', borderRadius: 4 }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    function updateSim() {
+      let cash = 0, yr = 0;
+      document.querySelectorAll('.sim-row input:checked').forEach(cb => {
+        cash += parseFloat(cb.dataset.cash || '0');
+        yr += parseFloat(cb.dataset.yr || '0');
+      });
+      document.getElementById('simCash').textContent = 'RM ' + cash.toLocaleString('en-MY');
+      document.getElementById('simYr').textContent = 'RM ' + yr.toLocaleString('en-MY');
+    }
+    updateSim();
+  </script>
+</body>
+</html>
