@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Klinik Pergigian Mawar | Financial & Operational Review</title>
+  <title>Klinik Pergigian Mawar | Executive & November 2026 Review</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,13 +29,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--bg); }
 
-    /* Navbar */
+    /* Navbar & View Switcher */
     .nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(14px);
-      color: #fff; padding: 14px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(11, 31, 58, 0.95); backdrop-filter: blur(14px);
+      color: #fff; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
     .pulse-dot {
@@ -48,21 +48,41 @@
       70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
       100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
     }
-    .nav-links { display: flex; gap: 20px; font-size: 0.86rem; }
-    .nav-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: #fff; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--teal), #0F766E);
-      color: #fff; border: none; border-radius: 9px;
-      padding: 9px 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-      box-shadow: 0 6px 18px var(--teal-glow); transition: transform 0.2s, opacity 0.2s;
-    }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
 
-    /* Deck Mode */
-    body.deck-mode .nav-links { display: none; }
+    .view-switcher {
+      display: flex; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 11px; gap: 4px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .view-btn {
+      background: transparent; color: #CBD5E1; border: none; padding: 8px 16px;
+      border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-btn:hover { color: #fff; }
+    .view-btn.active {
+      background: linear-gradient(135deg, var(--teal), #0F766E);
+      color: #fff; box-shadow: 0 4px 12px var(--teal-glow);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-outline {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 9px; padding: 8px 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+
+    /* View Containers */
+    .presentation-view { display: none; }
+    .presentation-view.active-view { display: block; animation: fadeView 0.35s ease; }
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Deck Mode */
     body.deck-mode section.deck-slide { display: none; min-height: calc(100vh - 64px); padding-bottom: 90px; }
-    body.deck-mode section.deck-slide.active { display: block; animation: slideIn 0.35s ease; }
+    body.deck-mode .presentation-view.active-view section.deck-slide.active-slide { display: block; animation: slideIn 0.35s ease; }
     .deck-bar {
       display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 999px;
@@ -79,13 +99,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sections & Layout */
     .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    section.deck-slide { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    section.deck-slide { padding: 60px 0; border-bottom: 1px solid var(--border); }
 
     .hero {
       background: radial-gradient(circle at 85% 15%, #1E3A5F 0%, var(--navy) 60%);
-      color: #fff; padding: 72px 0 80px;
+      color: #fff; padding: 68px 0 76px;
     }
     .eyebrow {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
@@ -94,8 +113,8 @@
       margin-bottom: 16px;
     }
     .eyebrow.danger { background: var(--red-soft); color: #B91C1C; border-color: rgba(220, 38, 38, 0.25); }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .hero p { color: #CBD5E1; font-size: 1.05rem; max-width: 720px; line-height: 1.65; margin-bottom: 34px; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { color: #CBD5E1; font-size: 1.04rem; max-width: 740px; line-height: 1.65; margin-bottom: 32px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
     .kpi {
@@ -104,11 +123,11 @@
     }
     .kpi:hover { transform: translateY(-4px); border-color: #2DD4BF; }
     .kpi .label { font-size: 0.76rem; color: #94A3B8; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
-    .kpi .num { font-size: 1.9rem; font-weight: 800; color: #fff; margin: 8px 0 4px; }
+    .kpi .num { font-size: 1.85rem; font-weight: 800; color: #fff; margin: 8px 0 4px; }
     .kpi .note { font-size: 0.84rem; color: #5EEAD4; }
 
-    .sec-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .sec-sub { color: var(--muted); font-size: 1rem; max-width: 760px; margin-bottom: 28px; line-height: 1.6; }
+    .sec-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 1rem; max-width: 760px; margin-bottom: 26px; line-height: 1.6; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 22px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
@@ -136,10 +155,16 @@
 
     .risk { border-left: 5px solid var(--red); }
     .risk.warn { border-left-color: var(--amber); }
-    .risk-stat { font-size: 1.45rem; font-weight: 800; color: var(--red); margin: 4px 0 8px; }
+    .risk-stat { font-size: 1.4rem; font-weight: 800; color: var(--red); margin: 4px 0 8px; }
     .risk.warn .risk-stat { color: var(--amber); }
     .card ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
     .card li { margin-bottom: 6px; }
+
+    /* Table */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.data-table th { text-align: left; padding: 10px 12px; background: #F1F5F9; color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--border); }
+    table.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+    table.data-table tr:hover td { background: #F8FAFC; }
 
     /* Simulator */
     .sim {
@@ -159,13 +184,8 @@
       border-radius: 16px; padding: 26px; text-align: center;
     }
 
-    /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
-
     @media (max-width: 768px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
       .nav { padding: 12px 16px; }
     }
   </style>
@@ -174,285 +194,465 @@
 
   <nav class="nav">
     <div class="brand"><span class="pulse-dot"></span> Klinik Pergigian Mawar</div>
-    <div class="nav-links">
-      <a href="#s1">Overview</a>
-      <a href="#s2">What's Important</a>
-      <a href="#s3">2026 Cash Flow</a>
-      <a href="#s4">What's Not Good</a>
-      <a href="#s5">Opportunities & Simulator</a>
+
+    <!-- Primary 2-Part View Switcher -->
+    <div class="view-switcher">
+      <button class="view-btn active" id="btnViewNov" onclick="switchMainView('nov')">
+        Part 1: November 2026 Only
+      </button>
+      <button class="view-btn" id="btnViewAll" onclick="switchMainView('all')">
+        Part 2: Complete Overview (2025–2026)
+      </button>
     </div>
-    <button class="btn-primary" id="modeBtn" onclick="toggleDeckMode()">Slide Mode</button>
+
+    <div class="nav-actions">
+      <button class="btn-outline" id="modeBtn" onclick="toggleDeckMode()">Slide Mode</button>
+    </div>
   </nav>
 
   <div class="deck-bar">
     <button onclick="moveSlide(-1)">← Prev</button>
-    <span id="slideCounter" style="font-weight:700; font-size:0.88rem;">Slide 1 / 5</span>
+    <span id="slideCounter" style="font-weight:700; font-size:0.88rem;">Slide 1 / 4</span>
     <button onclick="moveSlide(1)">Next →</button>
   </div>
 
-  <!-- SLIDE 1: OVERVIEW -->
-  <section id="s1" class="deck-slide hero active">
-    <div class="container">
-      <span class="eyebrow">Owner Briefing • 2025 – Aug 2026</span>
-      <h1>Financial Health, Operational Leaks & Growth Roadmap</h1>
-      <p>
-        Klinik Pergigian Mawar maintains strong profitability (<strong>95% gross margin</strong>) and healthy 2026 cash reserves (<strong>RM 104,286</strong>), but growth is held back by delayed panel collections, Q3 expense spikes, and a <strong>31.85%</strong> repeat patient rate.
-      </p>
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="label">2025 Total Revenue</div>
-          <div class="num" data-target="381172.50" data-dec="2">RM 0.00</div>
-          <div class="note">95% Gross Margin • RM 214.5K–233K Net Profit</div>
-        </div>
-        <div class="kpi">
-          <div class="label">2026 YTD Cash Receipts</div>
-          <div class="num" data-target="246676" data-dec="0">RM 0</div>
-          <div class="note">Jan–Aug 2026 • Avg RM 30,834.50 / mo</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Aug 2026 Closing Cash</div>
-          <div class="num" data-target="104286" data-dec="0">RM 0</div>
-          <div class="note">+RM 84,286 Net Cash Built from Jan (RM 20K)</div>
-        </div>
-        <div class="kpi">
-          <div class="label">2026 Avg Fee / Visit</div>
-          <div class="num" data-target="148.98" data-dec="2">RM 0.00</div>
-          <div class="note">1,735 Visits • Up from RM 107.24 in 2025</div>
+  <!-- ===================================================================== -->
+  <!-- PART 1: NOVEMBER 2026 ONLY VIEW                                       -->
+  <!-- ===================================================================== -->
+  <div id="view-nov" class="presentation-view active-view">
+
+    <!-- NOV SLIDE 1: NOVEMBER EXECUTIVE PULSE -->
+    <section class="deck-slide hero active-slide">
+      <div class="container">
+        <span class="eyebrow">Part 1 • November 2026 Monthly Spotlight (Main Branch)</span>
+        <h1>November 2026 Performance & Cash Flow Review</h1>
+        <p>
+          In November 2026, Klinik Pergigian Mawar generated <strong>RM 29,981.30</strong> in cash receipts against <strong>RM 22,440.55</strong> in cash payments (<strong>+RM 7,540.75</strong> net cash surplus), lifting closing cash to <strong>RM 121,958.00</strong>—even with <strong>RM 0</strong> collected from corporate panels.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Nov Cash Receipts</div>
+            <div class="num">RM 29,981.30</div>
+            <div class="note">RM 16,835 Cash + RM 13,146.30 Transfer • RM 0 Panel</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nov Cash Payments</div>
+            <div class="num">RM 22,440.55</div>
+            <div class="note">Utilities/Maint. RM 10,806.50 • Payroll RM 8,175.10</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nov Net Cash Surplus</div>
+            <div class="num">+RM 7,540.75</div>
+            <div class="note">Closing Cash: RM 114,417 → RM 121,958</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nov Paid Service Sales</div>
+            <div class="num">RM 25,495.00</div>
+            <div class="note">428 Service Units • 156 Visit Rows (RM 34,204.97)</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SLIDE 2: WHAT'S IMPORTANT -->
-  <section id="s2" class="deck-slide">
-    <div class="container reveal">
-      <div class="eyebrow">01 • What's Important</div>
-      <h2 class="sec-title">Core Revenue Drivers & 2026 Payment Mix</h2>
-      <p class="sec-sub">
-        Four core services generate <strong>77.7%</strong> of sampled service revenue, while 2026 visit billing (<strong>RM 258,477.10</strong> across 1,735 visits) relies heavily on immediate cash and bank transfers.
-      </p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head">
-            <h3>2025 CRM Service Mix</h3>
-            <span class="badge b-good">Top 4 = 77.7%</span>
-          </div>
-          <div class="tabs">
-            <button class="tab active" onclick="switchService('rev', this)">Revenue (RM)</button>
-            <button class="tab" onclick="switchService('fee', this)">Avg Fee (RM)</button>
-            <button class="tab" onclick="switchService('cnt', this)">Volume</button>
-          </div>
-          <canvas id="serviceChart" height="220"></canvas>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <h3>2026 Billed Revenue Mix</h3>
-            <span class="badge b-good">RM 258,477.10</span>
-          </div>
-          <canvas id="channelChart" height="220"></canvas>
-          <ul style="margin-top:14px;">
-            <li><strong>Cash (59.47% — RM 153,717.00) & Transfer (21.69% — RM 56,067.40):</strong> Fast cash conversion.</li>
-            <li><strong>Corporate Panel (18.01% — RM 46,542.70):</strong> Significant share with collection lag risk.</li>
-            <li><strong>Braces (0.83% — RM 2,150.00 across 3 visits):</strong> High-ticket category under-indexed in 2026 logs.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: 2026 CASH FLOW -->
-  <section id="s3" class="deck-slide">
-    <div class="container reveal">
-      <div class="eyebrow">02 • 2026 Cash Flow</div>
-      <h2 class="sec-title">7 Cash-Positive Months, Followed by an August Dip</h2>
-      <p class="sec-sub">
-        Jan–Aug 2026 cash receipts totaled <strong>RM 246,676</strong> against <strong>RM 162,390</strong> in cash payments. August swung to <strong>-RM 4,796</strong> due to peak utilities/maintenance (RM 11,734) and a RM 10,000 one-off payment.
-      </p>
-      <div class="card">
-        <div class="card-head">
-          <div class="tabs" style="margin-bottom:0;">
-            <button class="tab active" onclick="switchCash('inout', this)">Monthly Receipts vs. Payments</button>
-            <button class="tab" onclick="switchCash('bal', this)">Closing Cash Balance</button>
-          </div>
-          <span class="badge b-warn">Aug Net Flow: -RM 4,796</span>
-        </div>
-        <canvas id="cashChart" height="120"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 4: WHAT'S NOT GOOD -->
-  <section id="s4" class="deck-slide">
-    <div class="container reveal">
-      <div class="eyebrow danger">03 • What's Not Good</div>
-      <h2 class="sec-title">Risks, Cost Pressures & Bottlenecks</h2>
-      <p class="sec-sub">
-        Key areas dragging on cash liquidity, chair yield, and repeatable patient growth.
-      </p>
-
-      <div class="grid-2" style="margin-bottom:20px;">
-        <div class="card risk">
-          <div class="card-head">
-            <h3>1. Stalled Panel Collections</h3>
-            <span class="badge b-bad">Jul & Aug = RM 0 Cash</span>
-          </div>
-          <div class="risk-stat">RM 11,800.70 Uncollected Gap</div>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
-            RM 46,542.70 panel billed vs. RM 34,742.00 collected in Jan–Aug 2026; RM 0 panel cash came in during July and August despite RM 11,081.70 billed.
-          </p>
-          <canvas id="panelChart" height="165"></canvas>
-        </div>
-
-        <div class="card risk">
-          <div class="card-head">
-            <h3>2. Utilities, Maintenance & Payroll Rise</h3>
-            <span class="badge b-bad">Cost Creep</span>
-          </div>
-          <div class="risk-stat">RM 61,602 Utilities & Maint.</div>
-          <ul>
-            <li><strong>Utilities & Maintenance (37.93% of 2026 payments):</strong> Spiked to RM 10,289 in July and RM 11,734 in August.</li>
-            <li><strong>Payroll Step-Up:</strong> Monthly salaries rose from RM 3,270 (Jan) to RM 5,058–RM 5,409 (May–Aug); Salaries + KWSP + Perkeso totaled RM 52,844.</li>
-            <li><strong>August One-Off:</strong> RM 10,000 Other One-Off outflow pushed August cash flow negative.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card risk warn">
-          <div class="card-head"><h3>3. Low Repeat & Multi-Service</h3><span class="badge b-warn">31.85% Repeat</span></div>
-          <div class="risk-stat">11.58% Multi-Service</div>
-          <p style="color:var(--muted); font-size:0.88rem;">
-            Heavy chair time on low-fee Dental Abscess (RM 46.43), Scaling (RM 76.73), and Extraction (RM 81.54); ages 40+ dominate with recurring Apr–Jun dips.
-          </p>
-        </div>
-        <div class="card risk warn">
-          <div class="card-head"><h3>4. Discount Leakage</h3><span class="badge b-warn">4.08% on Scaling</span></div>
-          <div class="risk-stat">RM 235 Lost</div>
-          <p style="color:var(--muted); font-size:0.88rem;">
-            Inconsistent discounts on Scaling & Polishing—already the #2 most popular service—erode net revenue without driving extra volume.
-          </p>
-        </div>
-        <div class="card risk warn">
-          <div class="card-head"><h3>5. Data & Formula Gaps</h3><span class="badge b-warn">Bookkeeping</span></div>
-          <div class="risk-stat">1,694 Blank Names</div>
-          <p style="color:var(--muted); font-size:0.88rem;">
-            2026 visit sheet contains dummy rows (<code>test 1–14</code>) and missing names; 2025 SOPL (RM 214.5K) vs. dashboard (RM 233K) net profit and cash-flow summary averages need reconciliation.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 5: OPPORTUNITIES & INTERACTIVE SIMULATOR -->
-  <section id="s5" class="deck-slide">
-    <div class="container reveal">
-      <div class="eyebrow">04 • Opportunities & 90-Day Action Plan</div>
-      <h2 class="sec-title">Interactive Owner Decision & Impact Simulator</h2>
-      <p class="sec-sub">
-        Toggle initiatives below to estimate immediate cash recovery and annualized margin upside for the clinic.
-      </p>
-
-      <div class="sim">
-        <div class="grid-2" style="align-items:center;">
-          <div>
-            <label class="sim-row">
-              <input type="checkbox" checked data-cash="11800" data-yr="11800" onchange="updateSim()">
-              <div>
-                <strong>Collect Jul–Aug Corporate Panel Backlog</strong>
-                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Weekly claim follow-up to recover RM 11,800.70 stalled panel receivables.</div>
-              </div>
-            </label>
-            <label class="sim-row">
-              <input type="checkbox" checked data-cash="0" data-yr="18000" onchange="updateSim()">
-              <div>
-                <strong>Audit & Normalize Q3 Utilities / Maintenance</strong>
-                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Review Jul–Aug RM 22K bills and curb spikes (~RM 18,000/yr savings).</div>
-              </div>
-            </label>
-            <label class="sim-row">
-              <input type="checkbox" checked data-cash="0" data-yr="24000" onchange="updateSim()">
-              <div>
-                <strong>Checkup + Scaling Bundles, 6-Mo Recalls & Discount Cap</strong>
-                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Lift repeat rate above 31.85% and end ad-hoc Scaling discounts (~RM 24,000/yr upside).</div>
-              </div>
-            </label>
-            <label class="sim-row">
-              <input type="checkbox" data-cash="0" data-yr="20000" onchange="updateSim()">
-              <div>
-                <strong>Braces/Dentures/Whitening Upsells + Pre-Q2 Digital Push</strong>
-                <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Target ages 20–39 and smooth Apr–Jun dips (~RM 20,000/yr revenue upside).</div>
-              </div>
-            </label>
-          </div>
-
-          <div class="sim-panel">
-            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#5EEAD4; font-weight:700;">Projected Owner Impact</div>
-            <div style="margin:18px 0;">
-              <div style="font-size:0.88rem; color:#CBD5E1;">Immediate Cash Unlock</div>
-              <div id="simCash" style="font-size:2.4rem; font-weight:800;">RM 11,800</div>
+    <!-- NOV SLIDE 2: NOVEMBER SERVICE & VISIT BREAKDOWN -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow">Nov 2026 • Revenue & Service Mix</span>
+        <h2 class="sec-title">Dentures & Extractions Anchored November Sales</h2>
+        <p class="sec-sub">
+          Across <strong>24 active clinic days</strong> in November, bookkeeping logged <strong>156 patient visit entries</strong> totaling <strong>RM 34,204.97</strong> (avg <strong>RM 219.26</strong>/entry), while POS paid service sales hit <strong>RM 25,495.00</strong> across <strong>428 units</strong>.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Nov Paid Sales by Top Services (RM)</h3>
+              <span class="badge b-good">Dentures = 39.3%</span>
             </div>
-            <div style="margin:18px 0; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
-              <div style="font-size:0.88rem; color:#CBD5E1;">Annualized Upside</div>
-              <div id="simYr" style="font-size:2.6rem; font-weight:800; color:#5EEAD4;">RM 53,800</div>
+            <canvas id="novOnlySvcChart" height="225"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Nov Bookkeeping Channel Mix (156 Entries)</h3>
+              <span class="badge b-good">RM 34,204.97</span>
+            </div>
+            <canvas id="novOnlyChannelChart" height="190"></canvas>
+            <ul style="margin-top:14px;">
+              <li><strong>Cash (49.22% — RM 16,835.00) & Transfer (38.43% — RM 13,146.32):</strong> Immediate cash settlement totaling RM 29,981.32.</li>
+              <li><strong>Panel Visits Served (12.35% — RM 4,223.65):</strong> Billed in November, but <strong>RM 0</strong> received in cash during the month.</li>
+              <li><strong>Braces (RM 0):</strong> No braces collections recorded in November bookkeeping.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOV SLIDE 3: NOVEMBER EXPENSES & INVOICE AUDIT -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow danger">Nov 2026 • Cost & Receivables Audit</span>
+        <h2 class="sec-title">November Outflows & Open POS Invoices</h2>
+        <p class="sec-sub">
+          Utilities & Maintenance absorbed <strong>48.16%</strong> of November cash payments, while active POS invoice items (<code>INV-0177</code> to <code>INV-0200</code>) show <strong>RM 1,290.00</strong> in unpaid or partially paid balances.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Nov 2026 Cash Outflows (RM 22,440.55)</h3>
+              <span class="badge b-warn">Utilities = 48.2%</span>
+            </div>
+            <canvas id="novOnlyExpChart" height="220"></canvas>
+          </div>
+          <div class="card risk">
+            <div class="card-head">
+              <h3>Nov POS Invoice Status (INV-0177 – INV-0200)</h3>
+              <span class="badge b-bad">RM 1,290 Open</span>
+            </div>
+            <div class="risk-stat">6 of 24 Invoices Unpaid / Partial</div>
+            <table class="data-table" style="margin-top:10px;">
+              <thead>
+                <tr>
+                  <th>Payment Status</th>
+                  <th>Invoices</th>
+                  <th>Item Rows</th>
+                  <th>Total (RM)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Paid</strong></td>
+                  <td>18</td>
+                  <td>33</td>
+                  <td>RM 2,905.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Unpaid</strong></td>
+                  <td>5</td>
+                  <td>14</td>
+                  <td>RM 870.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Partially Paid</strong> (<code>INV-0179</code>)</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>RM 420.00</td>
+                </tr>
+                <tr style="font-weight:700; background:#F8FAFC;">
+                  <td>Total Active Sample</td>
+                  <td>24</td>
+                  <td>50</td>
+                  <td>RM 4,195.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:12px; font-size:0.86rem; color:var(--muted);">
+              Note: 20 of 26 consultation lines in the Nov POS export were billed at <strong>RM 0</strong> when bundled with procedures/dentures.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOV SLIDE 4: NOVEMBER IMMEDIATE PRIORITIES -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow">Nov 2026 • Immediate Action Items</span>
+        <h2 class="sec-title">4 Quick Wins Heading Into December</h2>
+        <p class="sec-sub">
+          Targeted follow-ups from November's numbers to maximize December's year-end tax-relief rush.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>1. Clear Nov Unpaid & Partial Invoices</h3><span class="badge b-good">+RM 1,290 Cash</span></div>
+            <p style="color:var(--muted); font-size:0.92rem;">Follow up on the 5 unpaid invoices (RM 870) and remaining balance on <code>INV-0179</code> (RM 420 denture case) before month-end.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>2. Chase Corporate Panel Settlements</h3><span class="badge b-bad">RM 0 Received</span></div>
+            <p style="color:var(--muted); font-size:0.92rem;">Escalate November's RM 4,223.65 panel claims alongside Jul–Oct overdue balances so cash hits the bank in December.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>3. Review RM 10,806.50 Utility/Maint. Bill</h3><span class="badge b-warn">Cost Check</span></div>
+            <p style="color:var(--muted); font-size:0.92rem;">Verify lab/maintenance vendor charges inside November's RM 10,806.50 Utilities & Maintenance line item.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>4. Push Denture & Year-End Tax-Relief Promos</h3><span class="badge b-good">Dec Surge</span></div>
+            <p style="color:var(--muted); font-size:0.92rem;">Capitalize on November's strong denture momentum (RM 10,020 paid) with December LHDN dental tax-relief reminders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART 2: COMPLETE OVERVIEW (2025 - NOV 2026)                           -->
+  <!-- ===================================================================== -->
+  <div id="view-all" class="presentation-view">
+
+    <!-- ALL SLIDE 1: EXECUTIVE OVERVIEW -->
+    <section class="deck-slide hero">
+      <div class="container">
+        <span class="eyebrow">Part 2 • Complete Clinic Review (2025 – Nov 2026)</span>
+        <h1>Full Financial Health, Operational Leaks & Growth Roadmap</h1>
+        <p>
+          Across 2025 and 2026 YTD, Klinik Pergigian Mawar has built strong profitability (<strong>95% gross margin</strong> in 2025) and grown its cash reserve from <strong>RM 20,000</strong> to <strong>RM 121,958</strong> (Nov 2026)—but faces delayed panel collections, Q3–Q4 cost creep, and low repeat patient retention.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">2025 Total Revenue</div>
+            <div class="num">RM 381,172.50</div>
+            <div class="note">95% Gross Margin • RM 214.5K–233K Net Profit</div>
+          </div>
+          <div class="kpi">
+            <div class="label">2026 YTD Cash Receipts (Jan–Nov)</div>
+            <div class="num">RM 341,480.80</div>
+            <div class="note">11-Month Cash Inflow • Avg RM 31,043.71 / mo</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nov 2026 Closing Cash</div>
+            <div class="num">RM 121,958.00</div>
+            <div class="note">+RM 101,958 Net Cash Built Since Jan (RM 20K)</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Patient Retention Baseline</div>
+            <div class="num">31.85%</div>
+            <div class="note">Repeat Visit Rate • 11.58% Multi-Service Visits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SLIDE 2: WHAT'S IMPORTANT -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow">01 • What's Important</span>
+        <h2 class="sec-title">Core Revenue Drivers & 2026 Cash Flow Trajectory</h2>
+        <p class="sec-sub">
+          Four core services drove <strong>77.7%</strong> of 2025 CRM revenue, while 2026 cash inflows remained resilient around <strong>RM 28.5K–RM 38.0K/month</strong> despite zero panel cash collections since July.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>2025 CRM Service Mix</h3>
+              <span class="badge b-good">Top 4 = 77.7%</span>
+            </div>
+            <div class="tabs">
+              <button class="tab active" onclick="switchService('rev', this)">Revenue (RM)</button>
+              <button class="tab" onclick="switchService('fee', this)">Avg Fee (RM)</button>
+              <button class="tab" onclick="switchService('cnt', this)">Volume</button>
+            </div>
+            <canvas id="serviceChart" height="220"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>2026 Monthly Cash Receipts vs. Payments (Jan–Nov)</h3>
+              <span class="badge b-good">Closing: RM 121,958</span>
+            </div>
+            <canvas id="allCashChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SLIDE 3: WHAT'S NOT GOOD -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow danger">02 • What's Not Good</span>
+        <h2 class="sec-title">Critical Risks, Margin Leaks & Bookkeeping Gaps</h2>
+        <p class="sec-sub">
+          Five structural bottlenecks holding back cash velocity, chair yield, and repeatable patient growth.
+        </p>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card risk">
+            <div class="card-head">
+              <h3>1. Zero Panel Cash Collected Since July 2026</h3>
+              <span class="badge b-bad">5-Month Freeze</span>
+            </div>
+            <div class="risk-stat">RM 0 Panel Cash (Jul–Nov)</div>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;">
+              Panel cash averaged RM 5,790/mo in H1 2026 (RM 34,741.53 total), then dropped to <strong>RM 0</strong> from July through November despite RM 24,530.35 in panel visits served across those 5 months.
+            </p>
+            <canvas id="panelChart" height="145"></canvas>
+          </div>
+
+          <div class="card risk">
+            <div class="card-head">
+              <h3>2. Cost Creep: Utilities/Maint. & Payroll</h3>
+              <span class="badge b-bad">Overhead Surge</span>
+            </div>
+            <div class="risk-stat">Utilities > RM 10K/mo (Jul, Aug, Nov)</div>
+            <ul>
+              <li><strong>Utilities & Maintenance:</strong> Spiked from RM 5.3K–8.2K in H1 to RM 10,289 (Jul), RM 11,733.90 (Aug), and RM 10,806.50 (Nov).</li>
+              <li><strong>Payroll Step-Up:</strong> Monthly salaries rose from RM 3,270 (Jan) to RM 5,401–5,457 (Oct–Nov), plus KWSP rising to RM 2,643/mo.</li>
+              <li><strong>One-Off Outflows:</strong> RM 10,000 (Aug) and RM 8,387.90 renovation (Oct) caused temporary monthly cash dips.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card risk warn">
+            <div class="card-head"><h3>3. One-Off Curative Trap</h3><span class="badge b-warn">31.85% Repeat</span></div>
+            <div class="risk-stat">11.58% Multi-Service</div>
+            <p style="color:var(--muted); font-size:0.88rem;">
+              Heavy chair workload on low-fee Dental Abscess (RM 46.43), Scaling (RM 76.73), and Extraction (RM 81.54); ages 40+ dominate with Apr–Jun dips.
+            </p>
+          </div>
+          <div class="card risk warn">
+            <div class="card-head"><h3>4. Discount Leakage</h3><span class="badge b-warn">4.08% on Scaling</span></div>
+            <div class="risk-stat">RM 235 Lost</div>
+            <p style="color:var(--muted); font-size:0.88rem;">
+              Unstructured discounts on Scaling & Polishing—already the #2 most popular service—give away margin without lifting volume.
+            </p>
+          </div>
+          <div class="card risk warn">
+            <div class="card-head"><h3>5. Data & Formula Hygiene</h3><span class="badge b-warn">Bookkeeping</span></div>
+            <div class="risk-stat">Missing Patient Names</div>
+            <p style="color:var(--muted); font-size:0.88rem;">
+              2026 visit logs include dummy test rows and blank patient names; 2025 SOPL (RM 214.5K) vs. dashboard (RM 233K) net profit and summary averages need reconciliation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SLIDE 4: OPPORTUNITIES & SIMULATOR -->
+    <section class="deck-slide">
+      <div class="container">
+        <span class="eyebrow">03 • Opportunities & 90-Day Action Plan</span>
+        <h2 class="sec-title">Interactive Owner Decision & Impact Simulator</h2>
+        <p class="sec-sub">
+          Select the initiatives you want to execute to estimate immediate cash recovery and annualized margin upside.
+        </p>
+
+        <div class="sim">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <label class="sim-row">
+                <input type="checkbox" checked data-cash="25820" data-yr="25820" onchange="updateSim()">
+                <div>
+                  <strong>1. Unlock Jul–Nov Panel Backlog + Open Nov Invoices</strong>
+                  <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Recover RM 24,530.35 in Jul–Nov uncollected panel visits plus RM 1,290 unpaid Nov POS invoices (~RM 25,820 cash).</div>
+                </div>
+              </label>
+              <label class="sim-row">
+                <input type="checkbox" checked data-cash="0" data-yr="24000" onchange="updateSim()">
+                <div>
+                  <strong>2. Audit & Normalize Utilities / Maintenance & Lab Bills</strong>
+                  <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Curb RM 10K+ monthly spikes back toward H1 average (~RM 2,000/mo = RM 24,000/yr savings).</div>
+                </div>
+              </label>
+              <label class="sim-row">
+                <input type="checkbox" checked data-cash="0" data-yr="24000" onchange="updateSim()">
+                <div>
+                  <strong>3. Checkup + Scaling Bundles, 6-Mo Recalls & Discount Cap</strong>
+                  <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Lift repeat visits above 31.85% and end ad-hoc Scaling discounts (~RM 24,000/yr upside).</div>
+                </div>
+              </label>
+              <label class="sim-row">
+                <input type="checkbox" data-cash="0" data-yr="22000" onchange="updateSim()">
+                <div>
+                  <strong>4. Scale Dentures, Bridges/Braces & Whitening + Pre-Q2 Ads</strong>
+                  <div style="font-size:0.84rem; color:#CBD5E1; margin-top:3px;">Build on Nov's strong denture/bridge demand and attract ages 20–39 (~RM 22,000/yr upside).</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="sim-panel">
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#5EEAD4; font-weight:700;">Projected Owner Impact</div>
+              <div style="margin:18px 0;">
+                <div style="font-size:0.88rem; color:#CBD5E1;">Immediate Cash Unlock</div>
+                <div id="simCash" style="font-size:2.4rem; font-weight:800;">RM 25,820</div>
+              </div>
+              <div style="margin:18px 0; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
+                <div style="font-size:0.88rem; color:#CBD5E1;">Annualized Upside</div>
+                <div id="simYr" style="font-size:2.6rem; font-weight:800; color:#5EEAD4;">RM 73,820</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </div>
 
   <script>
-    // Animated KPI counters
-    document.querySelectorAll('.num[data-target]').forEach(el => {
-      const target = parseFloat(el.dataset.target);
-      const dec = parseInt(el.dataset.dec || '0', 10);
-      const t0 = performance.now();
-      const dur = 1100;
-      function frame(now) {
-        const p = Math.min((now - t0) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = target * eased;
-        el.textContent = 'RM ' + val.toLocaleString('en-MY', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    });
-
-    // Scroll reveal
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Slide deck mode
-    const slides = Array.from(document.querySelectorAll('section.deck-slide'));
+    let currentMainView = 'nov';
     let slideIdx = 0;
+
+    function getActiveSlides() {
+      return Array.from(document.querySelectorAll(`#view-${currentMainView} section.deck-slide`));
+    }
+
+    function switchMainView(viewKey) {
+      currentMainView = viewKey;
+      document.getElementById('btnViewNov').classList.toggle('active', viewKey === 'nov');
+      document.getElementById('btnViewAll').classList.toggle('active', viewKey === 'all');
+
+      document.getElementById('view-nov').classList.toggle('active-view', viewKey === 'nov');
+      document.getElementById('view-all').classList.toggle('active-view', viewKey === 'all');
+
+      slideIdx = 0;
+      renderSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function toggleDeckMode() {
       document.body.classList.toggle('deck-mode');
       const on = document.body.classList.contains('deck-mode');
       document.getElementById('modeBtn').textContent = on ? 'Scroll Mode' : 'Slide Mode';
-      if (on) { slideIdx = 0; renderSlide(); }
+      if (on) {
+        slideIdx = 0;
+        renderSlide();
+      }
     }
+
     function renderSlide() {
-      slides.forEach((s, i) => {
-        s.classList.toggle('active', i === slideIdx);
-        const rev = s.querySelector('.reveal');
-        if (rev) rev.classList.add('in-view');
-      });
+      const slides = getActiveSlides();
+      slides.forEach((s, i) => s.classList.toggle('active-slide', i === slideIdx));
       document.getElementById('slideCounter').textContent = `Slide ${slideIdx + 1} / ${slides.length}`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function moveSlide(d) {
-      slideIdx = (slideIdx + d + slides.length) % slides.length;
+
+    function moveSlide(delta) {
+      const slides = getActiveSlides();
+      slideIdx = (slideIdx + delta + slides.length) % slides.length;
       renderSlide();
     }
+
     document.addEventListener('keydown', e => {
       if (!document.body.classList.contains('deck-mode')) return;
       if (e.key === 'ArrowRight') moveSlide(1);
       if (e.key === 'ArrowLeft') moveSlide(-1);
     });
 
-    // Charts
+    // PART 1 CHARTS (NOVEMBER ONLY)
+    new Chart(document.getElementById('novOnlySvcChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Thermosen Dent.', 'Simple Ext.', 'Denture Tooth', 'Consultation', 'Comp. Filling', 'Zirconia Br.', 'Valplast Dent.', 'Molar RCT'],
+        datasets: [{ label: 'Nov Paid Sales (RM)', data: [4710, 4425, 2750, 2415, 2225, 1600, 1460, 1285], backgroundColor: '#0D9488', borderRadius: 6 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById('novOnlyChannelChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Cash (RM 16,835)', 'Bank Transfer (RM 13,146.32)', 'Corporate Panel (RM 4,223.65)'],
+        datasets: [{ data: [16835, 13146.32, 4223.65], backgroundColor: ['#0B1F3A', '#0D9488', '#D97706'] }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('novOnlyExpChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Utilities & Maint.', 'Salaries', 'KWSP', 'Cash Purchases', 'Rental', 'Misc. Purchases', 'Perkeso'],
+        datasets: [{ label: 'Nov Outflows (RM)', data: [10806.5, 5401, 2643, 1483.5, 1300, 675.45, 131.1], backgroundColor: '#DC2626', borderRadius: 6 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // PART 2 CHARTS (COMPLETE OVERVIEW)
     const svcSets = {
       rev: { label: 'Total Revenue (RM)', data: [12557, 7538, 5810, 5755, 4000, 2925, 798, 500], color: '#0B1F3A' },
       fee: { label: 'Average Fee (RM)', data: [81.54, 314.08, 103.75, 76.73, 2000, 46.43, 44.33, 500], color: '#0D9488' },
@@ -475,54 +675,26 @@
       serviceChart.update();
     }
 
-    new Chart(document.getElementById('channelChart'), {
-      type: 'doughnut',
-      data: {
-        labels: ['Cash (RM 153,717)', 'Transfer (RM 56,067)', 'Panel (RM 46,543)', 'Braces (RM 2,150)'],
-        datasets: [{ data: [153717, 56067.4, 46542.7, 2150], backgroundColor: ['#0B1F3A', '#0D9488', '#D97706', '#6366F1'] }]
-      },
-      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
-    });
-
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
-    const cashChart = new Chart(document.getElementById('cashChart'), {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    new Chart(document.getElementById('allCashChart'), {
       type: 'bar',
       data: {
         labels: months,
         datasets: [
-          { label: 'Cash Receipts (RM)', data: [29139, 28550, 29835, 29095, 34177, 28602, 38038, 29240], backgroundColor: '#0D9488', borderRadius: 6 },
-          { label: 'Cash Payments (RM)', data: [15765, 18769, 17427, 14481, 18293, 18664, 24955, 34036], backgroundColor: '#DC2626', borderRadius: 6 }
+          { label: 'Cash Receipts (RM)', data: [29138.5, 28550, 29834.6, 29095.4, 34177, 28602, 38038.4, 29240, 32935, 31888, 29981.3], backgroundColor: '#0D9488', borderRadius: 5 },
+          { label: 'Cash Payments (RM)', data: [15764.8, 18768.6, 17427.2, 14481.4, 18292.7, 18664.4, 24954.6, 34035.8, 22381.1, 32311.1, 22440.6], backgroundColor: '#DC2626', borderRadius: 5 }
         ]
       },
-      options: { responsive: true }
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
     });
-    function switchCash(mode, btn) {
-      btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (mode === 'inout') {
-        cashChart.config.type = 'bar';
-        cashChart.data.datasets = [
-          { label: 'Cash Receipts (RM)', data: [29139, 28550, 29835, 29095, 34177, 28602, 38038, 29240], backgroundColor: '#0D9488', borderRadius: 6 },
-          { label: 'Cash Payments (RM)', data: [15765, 18769, 17427, 14481, 18293, 18664, 24955, 34036], backgroundColor: '#DC2626', borderRadius: 6 }
-        ];
-      } else {
-        cashChart.config.type = 'line';
-        cashChart.data.datasets = [{
-          label: 'Closing Cash Balance (RM)',
-          data: [33374, 43155, 55562, 70177, 86061, 95998, 109082, 104286],
-          borderColor: '#0B1F3A', backgroundColor: 'rgba(13, 148, 136, 0.15)', fill: true, tension: 0.35, pointRadius: 5
-        }];
-      }
-      cashChart.update();
-    }
 
     new Chart(document.getElementById('panelChart'), {
       type: 'bar',
       data: {
         labels: months,
         datasets: [
-          { label: 'Panel Billed (RM)', data: [5195, 5921, 4835, 6770, 5960, 6780, 6066.7, 5015], backgroundColor: '#D97706', borderRadius: 4 },
-          { label: 'Panel Cash In (RM)', data: [4878, 4018, 6939, 6198, 7759, 4950, 0, 0], backgroundColor: '#0D9488', borderRadius: 4 }
+          { label: 'Panel Served (RM)', data: [5195, 5921, 4835, 6770, 5960, 6780, 6066.7, 5015, 5660, 3565, 4223.65], backgroundColor: '#D97706', borderRadius: 4 },
+          { label: 'Panel Cash In (RM)', data: [4877.5, 4018, 6938.63, 6198.4, 7759, 4950, 0, 0, 0, 0, 0], backgroundColor: '#0D9488', borderRadius: 4 }
         ]
       },
       options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
@@ -538,6 +710,7 @@
       document.getElementById('simYr').textContent = 'RM ' + yr.toLocaleString('en-MY');
     }
     updateSim();
+    renderSlide();
   </script>
 </body>
 </html>
